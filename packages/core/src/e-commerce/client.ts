@@ -22,10 +22,7 @@ export type YandexECommerce = {
         data: { actionField?: Partial<ActionField>; products: ProductField[] },
         currencyCode?: CurrencyCode,
     ) => void;
-    add: (
-        data: { actionField?: Partial<ActionField>; products: ProductField[] },
-        currencyCode?: CurrencyCode,
-    ) => void;
+    add: (data: { actionField?: Partial<ActionField>; products: ProductField[] }, currencyCode?: CurrencyCode) => void;
     remove: (
         data: { actionField?: Partial<ActionField>; products: ProductField[] },
         currencyCode?: CurrencyCode,
