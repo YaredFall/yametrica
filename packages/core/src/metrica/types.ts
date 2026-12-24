@@ -2,7 +2,6 @@
 declare global {
     interface Window {
         ym?: ((...args: any[]) => void) & { a?: any[]; l?: number };
-        dataLayer?: any[];
     }
 }
 
