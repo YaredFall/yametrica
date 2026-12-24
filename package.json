@@ -6,7 +6,7 @@
     "license": "MIT",
     "scripts": {
         "build": "pnpm run --filter @yametrica/* build",
-        "release": "pnpm bumpp -r --no-push && pnpm --filter @yametrica/* publish"
+        "release": "pnpm bumpp package.json \"packages/*/package.json\" --no-push && pnpm --filter @yametrica/* publish"
     },
     "packageManager": "pnpm@10.12.1",
     "devDependencies": {
