@@ -35,6 +35,9 @@ export default function RootLayout({
 }
 ```
 
+> [!IMPORTANT]
+> When using `<YandexMetricaRouteTracking />`, pass `defer` to `<YandexMetricaInit defer ... />`. Otherwise, Yandex Metrica will send an automatic hit on initialization and `<YandexMetricaRouteTracking />` will send a second hit for the initial page view.
+
 > [!NOTE]
 > You might need to wrap `<YandexMetricaRouteTracking />` within a `<Suspense>` component in latest Next.js versions.
 
