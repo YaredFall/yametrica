@@ -8,6 +8,8 @@ export type YandexECommerceParams = {
     enabled?: boolean;
     /** @default "RUB" */
     defaultCurrencyCode?: CurrencyCode;
+    /** Global dataLayer array name on `window` @default "dataLayer" */
+    dataLayerName?: string;
 };
 
 export type YandexECommerce = {
@@ -37,6 +39,7 @@ export function createYandexECommerce({
     debug = false,
     enabled = true,
     defaultCurrencyCode = "RUB",
+    dataLayerName = "dataLayer",
 }: YandexECommerceParams = {}): YandexECommerce {
     return new Proxy({} as YandexECommerce, {
         get: (_, action: ECommerceAction) => {
@@ -51,8 +54,13 @@ export function createYandexECommerce({
                     return console.error("[yandex-metrica] Cannot push to dataLayer on the server!");
                 }
 
-                window.dataLayer ??= [];
-                window.dataLayer.push(container);
+                const win = window as unknown as Record<string, unknown[] | undefined>;
+                let dataLayer = win[dataLayerName];
+                if (!dataLayer) {
+                    dataLayer = [];
+                    win[dataLayerName] = dataLayer;
+                }
+                dataLayer.push(container);
             };
         },
     });
