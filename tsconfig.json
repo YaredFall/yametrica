@@ -52,7 +52,7 @@
 
         "sourceMap": true,
         "declaration": true,
-        "declarationMap": true,
+        "declarationMap": false,
 
         "incremental": true,
         // putting it in the dist folder makes it easier to cleanup and avoid checking in.
