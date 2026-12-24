@@ -12,10 +12,22 @@ export type YandexECommerceParams = {
 
 export type YandexECommerce = {
     impressions: (data: { products: ProductField[] }, currencyCode?: CurrencyCode) => void;
-    click: (data: { products: ProductField[] }, currencyCode?: CurrencyCode) => void;
-    detail: (data: { products: ProductField[] }, currencyCode?: CurrencyCode) => void;
-    add: (data: { products: ProductField[] }, currencyCode?: CurrencyCode) => void;
-    remove: (data: { products: ProductField[] }, currencyCode?: CurrencyCode) => void;
+    click: (
+        data: { actionField?: Partial<ActionField>; products: ProductField[] },
+        currencyCode?: CurrencyCode,
+    ) => void;
+    detail: (
+        data: { actionField?: Partial<ActionField>; products: ProductField[] },
+        currencyCode?: CurrencyCode,
+    ) => void;
+    add: (
+        data: { actionField?: Partial<ActionField>; products: ProductField[] },
+        currencyCode?: CurrencyCode,
+    ) => void;
+    remove: (
+        data: { actionField?: Partial<ActionField>; products: ProductField[] },
+        currencyCode?: CurrencyCode,
+    ) => void;
     purchase: (data: { actionField: ActionField; products: ProductField[] }, currencyCode?: CurrencyCode) => void;
     promoView: (data: { promotions: PromoField[] }, currencyCode?: CurrencyCode) => void;
     promoClick: (data: { promotions: PromoField[] }, currencyCode?: CurrencyCode) => void;

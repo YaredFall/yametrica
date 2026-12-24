@@ -1,334 +1,266 @@
+/** ISO 4217 currency code */
 export type CurrencyCode =
-    | "AUD"
-    | "EUR"
-    | "AZN"
-    | "EUR"
-    | "ALL"
-    | "DZD"
-    | "USD"
-    | "XCD"
-    | "AOA"
-    | "EUR"
-    | "XCD"
-    | "SYP"
-    | "ARS"
-    | "AMD"
-    | "AWG"
+    | "AED"
     | "AFN"
-    | "BSD"
-    | "BDT"
+    | "ALL"
+    | "AMD"
+    | "ANG"
+    | "AOA"
+    | "ARS"
+    | "AUD"
+    | "AWG"
+    | "AZN"
+    | "BAM"
     | "BBD"
-    | "BHD"
-    | "BYR"
-    | "BZD"
-    | "EUR"
-    | "XOF"
-    | "BMD"
+    | "BDT"
     | "BGN"
+    | "BHD"
+    | "BIF"
+    | "BMD"
+    | "BND"
     | "BOB"
     | "BOV"
-    | "USD"
-    | "BAM"
-    | "BWP"
     | "BRL"
-    | "USD"
-    | "USD"
-    | "BND"
-    | "XOF"
-    | "BIF"
+    | "BSD"
     | "BTN"
-    | "INR"
-    | "VUV"
-    | "EUR"
-    | "GBP"
-    | "HUF"
-    | "VEF"
-    | "USD"
-    | "VND"
-    | "GMD"
-    | "XAF"
-    | "HTG"
-    | "USD"
-    | "GYD"
-    | "GHS"
-    | "EUR"
-    | "GTQ"
-    | "EUR"
-    | "GNF"
-    | "XOF"
-    | "EUR"
-    | "GBP"
-    | "GIP"
-    | "EUR"
-    | "HNL"
-    | "HKD"
-    | "XCD"
-    | "DKK"
-    | "EUR"
-    | "GEL"
-    | "USD"
-    | "DKK"
-    | "GBP"
-    | "DJF"
-    | "XCD"
-    | "DOP"
-    | "EUR"
-    | "EGP"
-    | "ZMW"
-    | "MAD"
-    | "USD"
-    | "ZWL"
-    | "ILS"
-    | "INR"
-    | "IDR"
-    | "JOD"
-    | "IQD"
-    | "IRR"
-    | "EUR"
-    | "ISK"
-    | "EUR"
-    | "EUR"
-    | "YER"
-    | "CVE"
-    | "KZT"
-    | "KYD"
-    | "KHR"
-    | "XAF"
+    | "BWP"
+    | "BYN"
+    | "BZD"
     | "CAD"
-    | "QAR"
-    | "KES"
-    | "EUR"
-    | "AUD"
-    | "CNY"
-    | "AUD"
-    | "COP"
-    | "COU"
-    | "KMF"
     | "CDF"
-    | "XAF"
-    | "KPW"
-    | "CRC"
-    | "XOF"
-    | "CUC"
-    | "CUP"
-    | "KWD"
-    | "KGS"
-    | "ANG"
-    | "LAK"
-    | "EUR"
-    | "LSL"
-    | "ZAR"
-    | "LRD"
-    | "LBP"
-    | "LYD"
-    | "EUR"
-    | "CHF"
-    | "EUR"
-    | "MUR"
-    | "MRO"
-    | "MGA"
-    | "EUR"
-    | "MOP"
-    | "MKD"
-    | "MWK"
-    | "MYR"
-    | "XOF"
-    | "FKP"
-    | "MVR"
-    | "EUR"
-    | "MAD"
-    | "EUR"
-    | "USD"
-    | "XDR"
-    | "MXN"
-    | "MXV"
-    | "USD"
-    | "MZN"
-    | "MDL"
-    | "EUR"
-    | "MNT"
-    | "XCD"
-    | "MMK"
-    | "NAD"
-    | "ZAR"
-    | "AUD"
-    | "NPR"
-    | "XOF"
-    | "NGN"
-    | "NIO"
-    | "NZD"
-    | "NZD"
-    | "XPF"
-    | "NOK"
-    | "NOK"
-    | "AED"
-    | "OMR"
-    | "NOK"
-    | "GBP"
-    | "AUD"
-    | "AUD"
-    | "SHP"
-    | "AUD"
-    | "NZD"
-    | "NZD"
-    | "USD"
-    | "PKR"
-    | "USD"
-    | "PAB"
-    | "USD"
-    | "PGK"
-    | "PYG"
-    | "PEN"
-    | "PLN"
-    | "EUR"
-    | "USD"
-    | "EUR"
-    | "RUB"
-    | "RWF"
-    | "RON"
-    | "SVC"
-    | "USD"
-    | "WST"
-    | "EUR"
-    | "STD"
-    | "XCD"
-    | "SAR"
-    | "SZL"
-    | "USD"
-    | "SCR"
-    | "EUR"
-    | "EUR"
-    | "EUR"
-    | "XOF"
-    | "XCD"
-    | "XCD"
-    | "RSD"
-    | "SGD"
-    | "ANG"
-    | "XSU"
-    | "EUR"
-    | "EUR"
-    | "SBD"
-    | "SOS"
-    | "XUA"
-    | "SDG"
-    | "SRD"
-    | "ZAR"
-    | "USD"
-    | "USN"
-    | "SLL"
-    | "TJS"
-    | "THB"
-    | "TWD"
-    | "TZS"
-    | "XOF"
-    | "NZD"
-    | "TOP"
-    | "TTD"
-    | "AUD"
-    | "TND"
-    | "TMT"
-    | "TRY"
-    | "USD"
-    | "UGX"
-    | "UZS"
-    | "UAH"
-    | "XPF"
-    | "UYI"
-    | "UYU"
-    | "DKK"
-    | "FJD"
-    | "PHP"
-    | "EUR"
-    | "EUR"
-    | "XPF"
-    | "EUR"
-    | "HRK"
-    | "XAF"
-    | "XAF"
-    | "EUR"
-    | "CZK"
-    | "CLF"
-    | "CLP"
     | "CHE"
     | "CHF"
     | "CHW"
-    | "SEK"
-    | "LKR"
-    | "USD"
-    | "XAF"
+    | "CLF"
+    | "CLP"
+    | "CNY"
+    | "COP"
+    | "COU"
+    | "CRC"
+    | "CUP"
+    | "CVE"
+    | "CZK"
+    | "DJF"
+    | "DKK"
+    | "DOP"
+    | "DZD"
+    | "EGP"
     | "ERN"
-    | "EUR"
     | "ETB"
-    | "KRW"
-    | "SSP"
+    | "EUR"
+    | "FJD"
+    | "FKP"
+    | "GBP"
+    | "GEL"
+    | "GHS"
+    | "GIP"
+    | "GMD"
+    | "GNF"
+    | "GTQ"
+    | "GYD"
+    | "HKD"
+    | "HNL"
+    | "HTG"
+    | "HUF"
+    | "IDR"
+    | "ILS"
+    | "INR"
+    | "IQD"
+    | "IRR"
+    | "ISK"
     | "JMD"
-    | "JPY";
+    | "JOD"
+    | "JPY"
+    | "KES"
+    | "KGS"
+    | "KHR"
+    | "KMF"
+    | "KPW"
+    | "KRW"
+    | "KWD"
+    | "KYD"
+    | "KZT"
+    | "LAK"
+    | "LBP"
+    | "LKR"
+    | "LRD"
+    | "LSL"
+    | "LYD"
+    | "MAD"
+    | "MDL"
+    | "MGA"
+    | "MKD"
+    | "MMK"
+    | "MNT"
+    | "MOP"
+    | "MRU"
+    | "MUR"
+    | "MVR"
+    | "MWK"
+    | "MXN"
+    | "MXV"
+    | "MYR"
+    | "MZN"
+    | "NAD"
+    | "NGN"
+    | "NIO"
+    | "NOK"
+    | "NPR"
+    | "NZD"
+    | "OMR"
+    | "PAB"
+    | "PEN"
+    | "PGK"
+    | "PHP"
+    | "PKR"
+    | "PLN"
+    | "PYG"
+    | "QAR"
+    | "RON"
+    | "RSD"
+    | "RUB"
+    | "RWF"
+    | "SAR"
+    | "SBD"
+    | "SCR"
+    | "SDG"
+    | "SEK"
+    | "SGD"
+    | "SHP"
+    | "SLE"
+    | "SOS"
+    | "SRD"
+    | "SSP"
+    | "STN"
+    | "SVC"
+    | "SYP"
+    | "SZL"
+    | "THB"
+    | "TJS"
+    | "TMT"
+    | "TND"
+    | "TOP"
+    | "TRY"
+    | "TTD"
+    | "TWD"
+    | "TZS"
+    | "UAH"
+    | "UGX"
+    | "USD"
+    | "USN"
+    | "UYI"
+    | "UYU"
+    | "UYW"
+    | "UZS"
+    | "VED"
+    | "VES"
+    | "VND"
+    | "VUV"
+    | "WST"
+    | "XAF"
+    | "XCD"
+    | "XCG"
+    | "XDR"
+    | "XOF"
+    | "XPF"
+    | "XSU"
+    | "XUA"
+    | "YER"
+    | "ZAR"
+    | "ZMW"
+    | "ZWG";
 
 /**
  * @see https://yandex.ru/support/metrica/ecommerce/data.html#about__action_data
  */
 export type ActionField = {
-    /** Идентификатор покупки */
+    /** Unique purchase/order identifier. */
     id: string;
-    /** Промокод, ассоциированный со всей покупкой целиком */
+    /** Store or affiliation name where the transaction occurred. */
+    affiliation?: string;
+    /** Promo code associated with the entire purchase. */
     coupon?: string;
-    /** Номер цели. Указывается в том случае, если данное действие и было целью */
+    /** Goal ID if this action corresponds to a Yandex Metrica goal. */
     goal_id?: number;
+    /** Product list name (used e.g. for `click` or `detail` actions). */
+    list?: string;
+    /** Total transaction revenue. */
     revenue?: number;
+    /** Shipping cost associated with the transaction. */
+    shipping?: number;
+    /** Tax amount associated with the transaction. */
+    tax?: number;
 };
 
-/** @see https://yandex.ru/support/metrica/ecommerce/data.html#about__product_data */
-export type ProductField = {
-    /**
-     * Идентификатор товара. Например, SKU.
-     *
-     * **Необходимо обязательно указать или id, или name**
-     */
-    id?: string;
-    /**
-     * Название товара. Например, "Футболка".
-     *
-     * **Необходимо обязательно указать или id, или name**
-     */
-    name?: string;
-    /** Бренд, торговая марка, ассоциированная с товаром. Например, "Яндекс / Яndex" */
+type ProductFieldBase = {
+    /** Brand or trademark associated with the product. Example: `"Yandex"` */
     brand?: string;
     /**
-     * Категория, к которой относится товар.
-     *
-     * Поддерживается иерархия категорий до 5 уровней вложенности. Разделителем уровней является символ /. Например, "Одежда/Мужская одежда/Футболки"
+     * Product category hierarchy (up to 5 levels separated by `/`).
+     * Example: `"Clothing/Men's clothing/T-shirts"`
      */
     category?: string;
-    /** Промокод ассоциированный с товаром. Например, "PARTNER_SITE_15" */
+    /** Promo code associated with the product. Example: `"PARTNER_SITE_15"` */
     coupon?: string;
-    /** Размер скидки на товар (указывается как число) */
+    /** Numeric discount amount for the product. */
     discount?: number;
     /**
-     * Список, к которому относится товар.
-     *
-     * Чтобы оценивать эффективность списка на разных этапах взаимодействия пользователя с товаром, рекомендуем указывать список товара во всех событиях, которые были после просмотра списка.
+     * Name of the list where the product was shown.
+     * Include this across follow-up events to evaluate list performance.
      */
     list?: string;
-    /** Позиция товара в списке. Например, 2 */
+    /** Position of the product in the list. Example: `2` */
     position?: number;
-    /** Цена единицы товара */
+    /** Unit price of the product. */
     price?: number;
-    /** Количество единиц товара */
+    /** Quantity of product units. */
     quantity?: number;
-    /** Разновидность товара. Например, "Красный цвет" */
+    /** Product variant. Example: `"Red"` */
     variant?: string;
 };
 
+/** @see https://yandex.ru/support/metrica/ecommerce/data.html#about__product_data */
+export type ProductField = ProductFieldBase &
+    (
+        | {
+              /**
+               * Product identifier (e.g. SKU).
+               *
+               * **Either `id` or `name` is required.**
+               */
+              id: string;
+              /**
+               * Product name (e.g. `"T-shirt"`).
+               *
+               * **Either `id` or `name` is required.**
+               */
+              name?: string;
+          }
+        | {
+              /**
+               * Product identifier (e.g. SKU).
+               *
+               * **Either `id` or `name` is required.**
+               */
+              id?: string;
+              /**
+               * Product name (e.g. `"T-shirt"`).
+               *
+               * **Either `id` or `name` is required.**
+               */
+              name: string;
+          }
+    );
+
 export type PromoField = {
-    /** Идентификатор промокампании. */
+    /** Promo campaign identifier. */
     id: string;
-    /** Название промокампании. */
+    /** Promo campaign name. */
     name?: string;
-    /** Название рекламного баннера. */
+    /** Ad banner creative name. */
     creative?: string;
-    /** Слот рекламного баннера. */
+    /** Ad banner slot name. */
     creative_slot?: string;
-    /** Позиция рекламного баннера. */
+    /** Ad banner position. */
     position?: string;
 };
