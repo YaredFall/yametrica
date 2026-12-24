@@ -1,6 +1,6 @@
 "use client";
 
-import { createYandexMetricaScript } from "@yametrica/react";
+import { createYandexMetricaScript } from "@yametrica/core";
 import type { ComponentProps } from "react";
 import { useYandexMetricaContext } from "./context";
 
