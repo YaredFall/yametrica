@@ -2,7 +2,7 @@
 
 import type { InitParameters } from "@yametrica/core";
 import { useEffect, useRef } from "react";
-import { useYandexMetrica } from "./useYandexMetrica";
+import { useYandexMetrica } from "./use-yandex-metrica";
 
 export type YandexMetricaInitProps = InitParameters;
 
