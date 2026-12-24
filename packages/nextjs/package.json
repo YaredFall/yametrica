@@ -1,42 +1,61 @@
 {
-    "publishConfig": {
-        "access": "public",
-        "exports": {
-            "types": "./dist/index.d.ts",
-            "import": "./dist/index.js"
-        }
-    },
     "name": "@yametrica/nextjs",
     "version": "0.1.1",
+    "description": "Next.js App Router integration for Yandex Metrica and E-commerce",
+    "keywords": [
+        "yandex",
+        "metrica",
+        "yandex-metrica",
+        "analytics",
+        "ecommerce",
+        "nextjs",
+        "next",
+        "react",
+        "typescript"
+    ],
+    "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/YaredFall/yametrica"
+        "url": "https://github.com/YaredFall/yametrica",
+        "directory": "packages/nextjs"
     },
     "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "import": "./src/index.ts"
+        }
+    },
+    "publishConfig": {
+        "access": "public",
+        "main": "./dist/index.js",
+        "types": "./dist/index.d.ts",
+        "exports": {
+            ".": {
+                "types": "./dist/index.d.ts",
+                "import": "./dist/index.js"
+            }
+        }
+    },
     "scripts": {
         "build": "tsdown",
         "prepack": "pnpm build"
-    },
-    "license": "MIT",
-    "packageManager": "pnpm@10.12.1",
-    "devDependencies": {
-        "react": "^19.2.0",
-        "@types/react": "^19.2.0",
-        "next": "^16.0.0"
-    },
-    "peerDependencies": {
-        "react": ">=18",
-        "next": ">=13"
     },
     "dependencies": {
         "@yametrica/core": "workspace:*",
         "@yametrica/react": "workspace:*"
     },
-    "files": [
-        "dist"
-    ],
-    "exports": {
-        "types": "./src/index.ts",
-        "import": "./src/index.ts"
+    "peerDependencies": {
+        "react": ">=18",
+        "next": ">=13"
+    },
+    "devDependencies": {
+        "react": "^19.2.0",
+        "@types/react": "^19.2.0",
+        "next": "^16.0.0"
     }
 }
