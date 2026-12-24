@@ -20,8 +20,13 @@ export function YandexMetricaScript({ tagSrc, ...props }: YandexMetricaScriptPro
     if (!context.enabled) return null;
 
     return (
-        <script id={"yandex-metrica"} {...props}>
-            {createYandexMetricaScript(tagSrc)}
-        </script>
+        <script
+            id={"yandex-metrica"}
+            {...props}
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: safe
+            dangerouslySetInnerHTML={{
+                __html: createYandexMetricaScript(tagSrc),
+            }}
+        />
     );
 }
