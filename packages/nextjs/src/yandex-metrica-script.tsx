@@ -5,7 +5,8 @@ import { useYandexMetricaContext } from "@yametrica/react";
 import Script from "next/script";
 import type { ComponentProps } from "react";
 
-export interface YandexMetricaScriptProps extends Omit<ComponentProps<typeof Script>, "children" | "src"> {
+export interface YandexMetricaScriptProps
+    extends Omit<ComponentProps<typeof Script>, "children" | "src" | "dangerouslySetInnerHTML"> {
     tagSrc?: string;
 }
 
