@@ -22,6 +22,11 @@ export function YandexMetricaProvider({
     defaultCurrencyCode = "RUB",
     dataLayerName = "dataLayer",
 }: YandexMetricaProviderProps) {
+    const metrica = useMemo(() => createYandexMetrica({ clientID, debug, enabled }), [clientID, debug, enabled]);
+    const eCommerce = useMemo(
+        () => createYandexECommerce({ debug, enabled, defaultCurrencyCode, dataLayerName }),
+        [debug, enabled, defaultCurrencyCode, dataLayerName],
+    );
     const context = useMemo(
         () => ({
             clientID,
@@ -29,10 +34,10 @@ export function YandexMetricaProvider({
             debug,
             defaultCurrencyCode,
             dataLayerName,
-            metrica: createYandexMetrica({ clientID, debug, enabled }),
-            eCommerce: createYandexECommerce({ debug, enabled, defaultCurrencyCode, dataLayerName }),
+            metrica,
+            eCommerce,
         }),
-        [clientID, debug, enabled, defaultCurrencyCode, dataLayerName],
+        [clientID, enabled, debug, defaultCurrencyCode, dataLayerName, metrica, eCommerce],
     );
 
     return <YandexMetricaContextProvider value={context}>{children}</YandexMetricaContextProvider>;
