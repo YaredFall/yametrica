@@ -60,3 +60,6 @@ function MyComponent() {
     );
 }
 ```
+
+> [!NOTE]
+> When `enabled` is `false`, all client method calls are no-ops — `callback` options (e.g. on `hit`, `reachGoal`, `params`) and `getClientID` callbacks will not be invoked.

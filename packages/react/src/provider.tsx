@@ -10,7 +10,13 @@ import { type PropsWithChildren, useMemo } from "react";
 import { YandexMetricaContextProvider } from "./context";
 
 export interface YandexMetricaProviderProps extends PropsWithChildren, YandexMetricaParams, YandexECommerceParams {
-    /** @default false */
+    /**
+     * Enable sending data to Yandex Metrica.
+     *
+     * When `false`, method calls are no-ops and callbacks (`callback` options and `getClientID`) are not invoked.
+     *
+     * @default false
+     */
     enabled: boolean;
 }
 

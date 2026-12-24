@@ -71,6 +71,7 @@ export interface InitParameters {
 }
 
 export interface HitOptions<CTX = unknown> {
+    /** Invoked after the request is sent. Not called when the client is disabled (`enabled: false`). */
     callback?: (this: CTX) => void;
     ctx?: CTX;
     params?: VisitParameters;

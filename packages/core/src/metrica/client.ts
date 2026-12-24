@@ -6,7 +6,13 @@ export type YandexMetricaParams = {
     clientID: ClientID;
     /** Enable console log on method calls @default false */
     debug?: boolean;
-    /** Enable sending data to Yandex Metrica @default true */
+    /**
+     * Enable sending data to Yandex Metrica.
+     *
+     * When `false`, method calls are no-ops and callbacks (`callback` options and `getClientID`) are not invoked.
+     *
+     * @default true
+     */
     enabled?: boolean;
 };
 
@@ -17,14 +23,17 @@ export type YandexMetrica = {
     [MetricaMethods.File]: <CTX = unknown>(url: string, options?: HitOptions<CTX>) => void;
     [MetricaMethods.FirstPartyParams]: (people: People) => void;
     [MetricaMethods.FirstPartyParamsHashed]: (people: People) => void;
+    /** Note: `cb` is not invoked when the client is disabled (`enabled: false`). */
     [MetricaMethods.GetClientID]: (cb: (clientID: string) => void) => void;
     [MetricaMethods.Hit]: <CTX = unknown>(url?: string, options?: HitOptions<CTX>) => void;
     [MetricaMethods.NotBounce]: <CTX = unknown>(options?: Pick<HitOptions<CTX>, "ctx" | "callback">) => void;
+    /** Note: `callback` is not invoked when the client is disabled (`enabled: false`). */
     [MetricaMethods.Params]: <CTX = unknown>(
         params: VisitParameters | VisitParameters[],
         callback?: (this: CTX) => void,
         ctx?: CTX,
     ) => void;
+    /** Note: `callback` is not invoked when the client is disabled (`enabled: false`). */
     [MetricaMethods.ReachGoal]: <CTX = unknown>(
         target: string,
         params?: VisitParameters,

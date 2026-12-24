@@ -37,6 +37,9 @@ metrica.init({ clickmap: true, accurateTrackBounce:true });
 metrica.hit('https://example.com');
 ```
 
+> [!NOTE]
+> When `enabled` is `false`, all client method calls are no-ops — `callback` options (e.g. on `hit`, `reachGoal`, `params`) and `getClientID` callbacks will not be invoked.
+
 There is also a separate client for e-Commerce
 ```typescript
 import { createYandexECommerce } from '@yametrica/core';
