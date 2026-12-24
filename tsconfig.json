@@ -7,7 +7,7 @@
         "module": "ESNext",
         "moduleResolution": "bundler",
         "lib": ["es2020", "dom", "dom.iterable"],
-        "typeRoots": ["${configDir}/node_modules/@types/", "${configDir}/node_modules/vite"],
+        "typeRoots": ["${configDir}/node_modules/@types/"],
 
         // strictness
         "strict": true,

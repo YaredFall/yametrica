@@ -23,8 +23,7 @@
         "domains": {
             "next": "all",
             "react": "all",
-            "types": "all",
-            "turborepo": "all"
+            "types": "all"
         },
         "rules": {
             "nursery": {
