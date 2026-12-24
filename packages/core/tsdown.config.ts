@@ -4,5 +4,4 @@ export default defineConfig({
     entry: ["./src/index.ts"],
     platform: "neutral",
     unbundle: true,
-    minify: true,
 });

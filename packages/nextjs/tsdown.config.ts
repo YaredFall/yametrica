@@ -7,5 +7,4 @@ export default defineConfig({
     deps: {
         neverBundle: ["next", "react", "react/jsx-runtime"],
     },
-    minify: true,
 });
