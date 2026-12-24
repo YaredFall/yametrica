@@ -1,9 +1,9 @@
 import type { MetricaMethods } from "./methods";
-import type { HitOptions, InitParameters, People, UserParameters, VisitParameters } from "./types";
+import type { ClientID, HitOptions, InitParameters, People, UserParameters, VisitParameters } from "./types";
 import { ym } from "./ym";
 
 export type YandexMetricaParams = {
-    clientID: string;
+    clientID: ClientID;
     /** Enable console log on method calls @default false */
     debug?: boolean;
     /** Enable sending data to Yandex Metrica @default true */
@@ -17,10 +17,14 @@ export type YandexMetrica = {
     [MetricaMethods.File]: <CTX>(url: string, options?: HitOptions<CTX>) => void;
     [MetricaMethods.FirstPartyParams]: (people: People) => void;
     [MetricaMethods.FirstPartyParamsHashed]: (people: People) => void;
-    [MetricaMethods.GetClientID]: (cb: (clientID: number) => void) => void;
+    [MetricaMethods.GetClientID]: (cb: (clientID: string) => void) => void;
     [MetricaMethods.Hit]: <CTX>(url?: string, options?: HitOptions<CTX>) => void;
     [MetricaMethods.NotBounce]: <CTX>(options?: Pick<HitOptions<CTX>, "ctx" | "callback">) => void;
-    [MetricaMethods.Params]: (params?: VisitParameters) => void;
+    [MetricaMethods.Params]: <CTX>(
+        params?: VisitParameters | VisitParameters[],
+        callback?: (this: CTX) => void,
+        ctx?: CTX,
+    ) => void;
     [MetricaMethods.ReachGoal]: <CTX>(
         target: string,
         params?: VisitParameters,

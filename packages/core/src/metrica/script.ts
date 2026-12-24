@@ -1,3 +1,5 @@
+import type { ClientID } from "./types";
+
 /** Create string for Yandex Metrica script tag
  *
  * Default src is https://mc.yandex.ru/metrika/tag.js
@@ -16,6 +18,6 @@ k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNo
 /**
  * Create inner html string for Yandex Metrica noscript tag
  */
-export function createYandexMetricaNoscript(clientID: string) {
+export function createYandexMetricaNoscript(clientID: ClientID) {
     return `<div><img src="https://mc.yandex.ru/watch/${clientID}" style="position:absolute; left:-9999px;" alt="" /></div>`;
 }

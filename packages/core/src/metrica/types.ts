@@ -1,11 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /** biome-ignore-all lint/suspicious/noExplicitAny: Who knows the spec? */
 declare global {
     interface Window {
-        ym: ((...args: any[]) => void) & { a: any[]; l: number };
-        dataLayer: any[] | undefined;
+        ym?: ((...args: any[]) => void) & { a?: any[]; l?: number };
+        dataLayer?: any[];
     }
 }
+
+export type ClientID = string | number;
 
 export interface VisitParameters {
     order_price?: number;
@@ -15,49 +16,59 @@ export interface VisitParameters {
 }
 
 export interface UserParameters {
-    UserID?: number;
+    UserID?: string | number;
 
     [key: string]: any;
 }
 
 /** @see https://yandex.ru/support/metrica/code/counter-initialize.html */
 export interface InitParameters {
-    /** Точный показатель отказов. Параметр может принимать значения: */
+    /** Accurate bounce rate. Can be a boolean or a timeout in milliseconds. */
     accurateTrackBounce?: boolean | number;
-    /** Признак записи содержимого iframe без счетчика в дочернем окне */
+    /** Record iframe content without a counter in the child window. */
     childIframe?: boolean;
-    /** Признак сбора данных для карты кликов */
+    /** Collect data for the click map. */
     clickmap?: boolean;
-    /** Признак отключения автоматической отправки данных при инициализации счетчика */
+    /** Disable automatic hit sending when initializing the counter. */
     defer?: boolean;
-    /** Сбор данных электронной коммерции. */
-    ecommerce?: boolean | string;
+    /** Collect e-commerce data. Pass `true`, a custom dataLayer name, or an array container. */
+    ecommerce?: boolean | string | unknown[];
+    /** Experiment parameters string. */
+    experiments?: string;
     /**
-     * Параметры визита, передаваемые во время инициализации счетчика.
+     * Visit parameters passed during counter initialization.
      *
-     * Для передачи параметров визита в произвольный момент времени используется метод params
+     * To pass visit parameters at any other time, use the `params` method.
      */
     params?: VisitParameters | VisitParameters[];
+    /** Custom referrer URL for the initial hit. */
+    referrer?: string;
+    /** Record page titles. Set to `false` if titles may contain private data. */
+    sendTitle?: boolean;
+    /** Enable server-side rendering compatibility mode. */
+    ssr?: boolean;
+    /** Track URL hash changes in the browser address bar. */
+    trackHash?: boolean;
+    /** Track clicks on external links. */
+    trackLinks?: boolean;
+    /** Fire a custom event when the counter is ready. */
+    triggerEvent?: boolean;
+    /** Trusted parent window domains for recording child iframe content. */
+    trustedDomains?: string[];
+    /** Counter type. Set to `1` for Yandex Advertising Network (YAN). */
+    type?: number;
+    /** Custom page URL for the initial hit. */
+    url?: string;
     /**
-     * Параметры посетителей сайта, передаваемые во время инициализации счетчика.
+     * User parameters passed during counter initialization.
      *
-     * Для передачи параметров посетителей в произвольный момент времени используется метод userParams
+     * To pass user parameters at any other time, use the `userParams` method.
      */
     userParams?: UserParameters;
-    /** Признак отслеживания изменений хеша в адресной строке браузера */
-    trackHash?: boolean;
-    /** Признак отслеживания переходов по внешним ссылкам */
-    trackLinks?: boolean;
-    /** Признак доверенного домена для записи содержимого дочернего окна iframe. Содержит адрес домена родительского окна */
-    trustedDomains?: string[];
-    /** Тип счетчика. Для РСЯ равен 1 */
-    type?: number;
-    /** Признак использования Вебвизора */
+    /** Prevent page indexing by Yandex search robots. */
+    ut?: "noindex";
+    /** Enable Session Replay (Webvisor). */
     webvisor?: boolean;
-    /** Признак проверки готовности счетчика */
-    triggerEvent?: boolean;
-    /** Запись заголовков. Если в заголовках есть приватные данные, при инициализации счетчика укажите значение `false` */
-    sendTitle: boolean;
 }
 
 export interface HitOptions<CTX> {
@@ -73,12 +84,12 @@ export interface People {
     phone_number?: string;
     first_name?: string;
     last_name?: string;
-    yandex_cid?: number;
+    yandex_cid?: string | number;
     home_address?: {
         street?: string;
         city?: string;
         region?: string;
-        postal_code?: number;
+        postal_code?: string | number;
         country?: string;
     };
 }
