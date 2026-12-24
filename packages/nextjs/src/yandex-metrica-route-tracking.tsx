@@ -12,11 +12,12 @@ export function YandexMetricaRouteTracking() {
 
     const query = searchParams?.toString() ?? "";
 
+    // biome-ignore lint/correctness/useExhaustiveDependencies: query triggers re-tracking when only search params change
     useEffect(() => {
         if (!pathname) return;
 
-        const fullPath = query ? `${pathname}?${query}` : pathname;
-        const url = new URL(fullPath, window.location.origin).href;
+        const fullPath = `${window.location.pathname}${window.location.search}`;
+        const url = `${window.location.origin}${fullPath}`;
         const referer = prevUrlRef.current;
 
         if (referer === url) return;
