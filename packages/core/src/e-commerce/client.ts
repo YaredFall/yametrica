@@ -11,7 +11,7 @@ export type YandexECommerceParams = {
 };
 
 export type YandexECommerce = {
-    impressions: (data: { products: ProductField[] }, currencyCode?: CurrencyCode) => void;
+    impressions: (products: ProductField[], currencyCode?: CurrencyCode) => void;
     click: (
         data: { actionField?: Partial<ActionField>; products: ProductField[] },
         currencyCode?: CurrencyCode,
@@ -37,17 +37,22 @@ export function createYandexECommerce({
     debug = false,
     enabled = true,
     defaultCurrencyCode = "RUB",
-}: YandexECommerceParams): YandexECommerce {
+}: YandexECommerceParams = {}): YandexECommerce {
     return new Proxy({} as YandexECommerce, {
         get: (_, action: ECommerceAction) => {
             return (...args: Parameters<YandexECommerce[typeof action]>) => {
-                window.dataLayer ??= [];
-
                 const container = { ecommerce: { currencyCode: args[1] ?? defaultCurrencyCode, [action]: args[0] } };
 
                 if (debug) console.log(`[yandex-metrica] ecommerce ${action}`, container);
 
-                if (enabled) window.dataLayer.push(container);
+                if (!enabled) return;
+
+                if (typeof window === "undefined") {
+                    return console.error("[yandex-metrica] Cannot push to dataLayer on the server!");
+                }
+
+                window.dataLayer ??= [];
+                window.dataLayer.push(container);
             };
         },
     });
