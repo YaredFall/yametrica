@@ -19,7 +19,9 @@ export function YandexMetricaRouteTracking() {
         const url = new URL(fullPath, window.location.origin).href;
         const referer = prevUrlRef.current;
 
-        if (referer && referer !== url) metrica.hit(fullPath, { referer });
+        if (referer === url) return;
+
+        if (referer) metrica.hit(fullPath, { referer });
         else metrica.hit(fullPath);
 
         prevUrlRef.current = url;
