@@ -4,6 +4,8 @@ export default defineConfig({
     entry: ["./src/index.ts"],
     platform: "neutral",
     unbundle: true,
-    external: ["next"],
+    deps: {
+        neverBundle: ["next", "react", "react/jsx-runtime"],
+    },
     minify: true,
 });
