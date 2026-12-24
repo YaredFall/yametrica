@@ -16,7 +16,6 @@
 
         // no need for checking libs
         "skipLibCheck": true,
-        "skipDefaultLibCheck": true,
 
         // important for Linux
         "forceConsistentCasingInFileNames": true,
@@ -49,10 +48,8 @@
 
         // modules
         "verbatimModuleSyntax": false,
-        "allowSyntheticDefaultImports": true,
         "isolatedModules": true,
 
-        "esModuleInterop": false,
         "sourceMap": true,
         "declaration": true,
         "declarationMap": true,
