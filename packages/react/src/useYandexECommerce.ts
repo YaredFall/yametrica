@@ -1,3 +1,5 @@
+"use client";
+
 import { useYandexMetricaContext } from "./context";
 
 export function useYandexECommerce() {
