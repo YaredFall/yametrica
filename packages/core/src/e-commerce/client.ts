@@ -41,27 +41,34 @@ export function createYandexECommerce({
     defaultCurrencyCode = "RUB",
     dataLayerName = "dataLayer",
 }: YandexECommerceParams = {}): YandexECommerce {
-    return new Proxy({} as YandexECommerce, {
-        get: (_, action: ECommerceAction) => {
-            return (...args: Parameters<YandexECommerce[typeof action]>) => {
-                const container = { ecommerce: { currencyCode: args[1] ?? defaultCurrencyCode, [action]: args[0] } };
+    const push = (action: ECommerceAction) => (data: unknown, currencyCode?: CurrencyCode) => {
+        const container = { ecommerce: { currencyCode: currencyCode ?? defaultCurrencyCode, [action]: data } };
 
-                if (debug) console.log(`[yandex-metrica] ecommerce ${action}`, container);
+        if (debug) console.log(`[yandex-metrica] ecommerce ${action}`, container);
 
-                if (!enabled) return;
+        if (!enabled) return;
 
-                if (typeof window === "undefined") {
-                    return console.error("[yandex-metrica] Cannot push to dataLayer on the server!");
-                }
+        if (typeof window === "undefined") {
+            return console.error("[yandex-metrica] Cannot push to dataLayer on the server!");
+        }
 
-                const win = window as unknown as Record<string, unknown[] | undefined>;
-                let dataLayer = win[dataLayerName];
-                if (!dataLayer) {
-                    dataLayer = [];
-                    win[dataLayerName] = dataLayer;
-                }
-                dataLayer.push(container);
-            };
-        },
-    });
+        const win = window as unknown as Record<string, unknown[] | undefined>;
+        let dataLayer = win[dataLayerName];
+        if (!dataLayer) {
+            dataLayer = [];
+            win[dataLayerName] = dataLayer;
+        }
+        dataLayer.push(container);
+    };
+
+    return {
+        impressions: push("impressions"),
+        click: push("click"),
+        detail: push("detail"),
+        add: push("add"),
+        remove: push("remove"),
+        purchase: push("purchase"),
+        promoView: push("promoView"),
+        promoClick: push("promoClick"),
+    };
 }

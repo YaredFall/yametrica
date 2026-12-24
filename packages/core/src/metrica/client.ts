@@ -36,13 +36,27 @@ export type YandexMetrica = {
 };
 
 export function createYandexMetrica({ clientID, debug = false, enabled = true }: YandexMetricaParams): YandexMetrica {
-    return new Proxy({} as YandexMetrica, {
-        get: (_, method: MetricaMethods) => {
-            return (...args: unknown[]) => {
-                if (debug) console.log(`[yandex-metrica] (${clientID}) ${method}:`, ...args);
+    const call =
+        (method: MetricaMethods) =>
+        (...args: unknown[]) => {
+            if (debug) console.log(`[yandex-metrica] (${clientID}) ${method}:`, ...args);
 
-                if (enabled) ym(clientID, method, ...args);
-            };
-        },
-    });
+            if (enabled) ym(clientID, method, ...args);
+        };
+
+    return {
+        init: call("init"),
+        addFileExtension: call("addFileExtension"),
+        extLink: call("extLink"),
+        file: call("file"),
+        firstPartyParams: call("firstPartyParams"),
+        firstPartyParamsHashed: call("firstPartyParamsHashed"),
+        getClientID: call("getClientID"),
+        hit: call("hit"),
+        notBounce: call("notBounce"),
+        params: call("params"),
+        reachGoal: call("reachGoal"),
+        setUserID: call("setUserID"),
+        userParams: call("userParams"),
+    };
 }
