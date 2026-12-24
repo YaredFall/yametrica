@@ -70,7 +70,7 @@ export interface InitParameters {
     webvisor?: boolean;
 }
 
-export interface HitOptions<CTX> {
+export interface HitOptions<CTX = unknown> {
     callback?: (this: CTX) => void;
     ctx?: CTX;
     params?: VisitParameters;

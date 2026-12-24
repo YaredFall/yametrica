@@ -11,28 +11,28 @@ export type YandexMetricaParams = {
 };
 
 export type YandexMetrica = {
-    [MetricaMethods.Init]: (options?: Partial<InitParameters>) => void;
-    [MetricaMethods.AddFileExtension]: (extensions?: string | string[]) => void;
-    [MetricaMethods.ExtLink]: <CTX>(url: string, options?: Omit<HitOptions<CTX>, "referer">) => void;
-    [MetricaMethods.File]: <CTX>(url: string, options?: HitOptions<CTX>) => void;
+    [MetricaMethods.Init]: (options?: InitParameters) => void;
+    [MetricaMethods.AddFileExtension]: (extensions: string | string[]) => void;
+    [MetricaMethods.ExtLink]: <CTX = unknown>(url: string, options?: Omit<HitOptions<CTX>, "referer">) => void;
+    [MetricaMethods.File]: <CTX = unknown>(url: string, options?: HitOptions<CTX>) => void;
     [MetricaMethods.FirstPartyParams]: (people: People) => void;
     [MetricaMethods.FirstPartyParamsHashed]: (people: People) => void;
     [MetricaMethods.GetClientID]: (cb: (clientID: string) => void) => void;
-    [MetricaMethods.Hit]: <CTX>(url?: string, options?: HitOptions<CTX>) => void;
-    [MetricaMethods.NotBounce]: <CTX>(options?: Pick<HitOptions<CTX>, "ctx" | "callback">) => void;
-    [MetricaMethods.Params]: <CTX>(
-        params?: VisitParameters | VisitParameters[],
+    [MetricaMethods.Hit]: <CTX = unknown>(url?: string, options?: HitOptions<CTX>) => void;
+    [MetricaMethods.NotBounce]: <CTX = unknown>(options?: Pick<HitOptions<CTX>, "ctx" | "callback">) => void;
+    [MetricaMethods.Params]: <CTX = unknown>(
+        params: VisitParameters | VisitParameters[],
         callback?: (this: CTX) => void,
         ctx?: CTX,
     ) => void;
-    [MetricaMethods.ReachGoal]: <CTX>(
+    [MetricaMethods.ReachGoal]: <CTX = unknown>(
         target: string,
         params?: VisitParameters,
         callback?: (this: CTX) => void,
         ctx?: CTX,
     ) => void;
     [MetricaMethods.SetUserID]: (userId: string) => void;
-    [MetricaMethods.UserParams]: (params?: UserParameters) => void;
+    [MetricaMethods.UserParams]: (params: UserParameters) => void;
 };
 
 export function createYandexMetrica({ clientID, debug = false, enabled = true }: YandexMetricaParams): YandexMetrica {
