@@ -1,18 +1,29 @@
 "use client";
 
 import { useYandexMetrica } from "@yametrica/react";
-import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 export function YandexMetricaRouteTracking() {
     const metrica = useYandexMetrica();
-    const pathname = usePathname();
-    const searchParams = useSearchParams();
+    const pathname: string | null = usePathname();
+    const searchParams: ReadonlyURLSearchParams | null = useSearchParams();
+    const prevUrlRef = useRef<string | undefined>(undefined);
+
+    const query = searchParams?.toString() ?? "";
 
     useEffect(() => {
-        if (searchParams.size) metrica.hit(`${pathname}?${searchParams}`);
-        else metrica.hit(pathname);
-    }, [metrica, pathname, searchParams]);
+        if (!pathname) return;
+
+        const fullPath = query ? `${pathname}?${query}` : pathname;
+        const url = new URL(fullPath, window.location.origin).href;
+        const referer = prevUrlRef.current;
+
+        if (referer && referer !== url) metrica.hit(fullPath, { referer });
+        else metrica.hit(fullPath);
+
+        prevUrlRef.current = url;
+    }, [metrica, pathname, query]);
 
     return null;
 }
