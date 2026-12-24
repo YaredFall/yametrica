@@ -5,6 +5,7 @@ export {
     useYandexMetricaContext,
     type YandexMetricaContextValue,
     YandexMetricaInit,
+    type YandexMetricaInitProps,
     YandexMetricaNoscript,
     YandexMetricaProvider,
     type YandexMetricaProviderProps,

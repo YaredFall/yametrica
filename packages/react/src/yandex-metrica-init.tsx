@@ -4,7 +4,9 @@ import type { InitParameters } from "@yametrica/core";
 import { useEffect, useRef } from "react";
 import { useYandexMetrica } from "./useYandexMetrica";
 
-export function YandexMetricaInit(props: Partial<InitParameters>) {
+export type YandexMetricaInitProps = InitParameters;
+
+export function YandexMetricaInit(props: YandexMetricaInitProps) {
     const metrica = useYandexMetrica();
     const propsRef = useRef(props);
 
