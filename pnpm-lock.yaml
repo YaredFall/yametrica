@@ -25,6 +25,9 @@ importers:
 
   packages/nextjs:
     dependencies:
+      '@yametrica/core':
+        specifier: workspace:*
+        version: link:../core
       '@yametrica/react':
         specifier: workspace:*
         version: link:../react

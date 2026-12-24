@@ -9,7 +9,7 @@ import {
 import { type PropsWithChildren, useMemo } from "react";
 import { YandexMetricaContextProvider } from "./context";
 
-interface YandexMetricaProviderProps extends PropsWithChildren, YandexMetricaParams, YandexECommerceParams {
+export interface YandexMetricaProviderProps extends PropsWithChildren, YandexMetricaParams, YandexECommerceParams {
     /** @default false */
     enabled: boolean;
 }

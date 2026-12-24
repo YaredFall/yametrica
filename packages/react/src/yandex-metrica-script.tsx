@@ -4,7 +4,7 @@ import { createYandexMetricaScript } from "@yametrica/core";
 import type { ComponentProps } from "react";
 import { useYandexMetricaContext } from "./context";
 
-interface YandexMetricaScriptProps extends Omit<ComponentProps<"script">, "children" | "src"> {
+export interface YandexMetricaScriptProps extends Omit<ComponentProps<"script">, "children" | "src"> {
     tagSrc?: string;
 }
 

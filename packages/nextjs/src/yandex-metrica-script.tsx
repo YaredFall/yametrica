@@ -1,10 +1,11 @@
 "use client";
 
-import { createYandexMetricaScript, useYandexMetricaContext } from "@yametrica/react";
+import { createYandexMetricaScript } from "@yametrica/core";
+import { useYandexMetricaContext } from "@yametrica/react";
 import Script from "next/script";
 import type { ComponentProps } from "react";
 
-interface YandexMetricaScriptProps extends Omit<ComponentProps<typeof Script>, "children" | "src"> {
+export interface YandexMetricaScriptProps extends Omit<ComponentProps<typeof Script>, "children" | "src"> {
     tagSrc?: string;
 }
 

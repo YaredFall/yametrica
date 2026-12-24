@@ -29,6 +29,7 @@
         "next": ">=13"
     },
     "dependencies": {
+        "@yametrica/core": "workspace:*",
         "@yametrica/react": "workspace:*"
     },
     "files": [
