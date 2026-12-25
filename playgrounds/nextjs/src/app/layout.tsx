@@ -28,11 +28,15 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans bg-zinc-50`}>
-                <YandexMetrica.Provider debug clientID={process.env.NEXT_PUBLIC_YANDEX_METRICA_ID}>
+                <YandexMetrica.Provider
+                    debug
+                    clientID={process.env.NEXT_PUBLIC_YANDEX_METRICA_ID}
+                    defer
+                    clickmap
+                    ecommerce
+                >
                     <YandexMetrica.Script />
                     <YandexMetrica.Noscript />
-
-                    <YandexMetrica.Init defer clickmap ecommerce />
 
                     <Suspense>
                         <YandexMetrica.RouteTracking />
