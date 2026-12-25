@@ -29,7 +29,7 @@ export type YandexMetricaOptions =
           readonly enabled: false;
       };
 
-export type YandexMetrica = {
+export type YandexMetricaClient = {
     /** @internal */
     readonly _options: YandexMetricaOptions;
     [MetricaMethods.Init]: (options?: InitParameters) => void;
@@ -59,7 +59,11 @@ export type YandexMetrica = {
     [MetricaMethods.UserParams]: (params: UserParameters) => void;
 };
 
-export function createYandexMetrica({ clientID, debug = false, enabled = true }: YandexMetricaParams): YandexMetrica {
+export function createYandexMetrica({
+    clientID,
+    debug = false,
+    enabled = true,
+}: YandexMetricaParams): YandexMetricaClient {
     const options: YandexMetricaOptions =
         enabled && clientID ? { clientID, debug, enabled: true } : { clientID, debug, enabled: false };
 

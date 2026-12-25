@@ -14,7 +14,7 @@ export type YandexECommerceParams = {
 
 export type YandexECommerceOptions = Readonly<Required<YandexECommerceParams>>;
 
-export type YandexECommerce = {
+export type YandexECommerceClient = {
     /** @internal */
     readonly _options: YandexECommerceOptions;
     impressions: (products: ProductField[], currencyCode?: CurrencyCode) => void;
@@ -41,7 +41,7 @@ export function createYandexECommerce({
     enabled = true,
     defaultCurrencyCode = "RUB",
     dataLayerName = "dataLayer",
-}: YandexECommerceParams = {}): YandexECommerce {
+}: YandexECommerceParams = {}): YandexECommerceClient {
     const options: YandexECommerceOptions = { debug, enabled, defaultCurrencyCode, dataLayerName };
 
     const push = (action: ECommerceAction) => (data: unknown, currencyCode?: CurrencyCode) => {
