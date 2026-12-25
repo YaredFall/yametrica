@@ -17,7 +17,21 @@ export type YandexMetricaParams = {
     enabled?: boolean;
 };
 
+export type YandexMetricaOptions =
+    | {
+          readonly clientID: ClientID;
+          readonly debug: boolean;
+          readonly enabled: true;
+      }
+    | {
+          readonly clientID: ClientID | undefined;
+          readonly debug: boolean;
+          readonly enabled: false;
+      };
+
 export type YandexMetrica = {
+    /** @internal */
+    readonly _options: YandexMetricaOptions;
     [MetricaMethods.Init]: (options?: InitParameters) => void;
     [MetricaMethods.AddFileExtension]: (extensions: string | string[]) => void;
     [MetricaMethods.ExtLink]: <CTX = unknown>(url: string, options?: Omit<HitOptions<CTX>, "referer">) => void;
@@ -46,15 +60,19 @@ export type YandexMetrica = {
 };
 
 export function createYandexMetrica({ clientID, debug = false, enabled = true }: YandexMetricaParams): YandexMetrica {
+    const options: YandexMetricaOptions =
+        enabled && clientID ? { clientID, debug, enabled: true } : { clientID, debug, enabled: false };
+
     const call =
         (method: MetricaMethods) =>
         (...args: unknown[]) => {
             if (debug) console.log(`[yandex-metrica] (${clientID || "no-id"}) ${method}:`, ...args);
 
-            if (enabled && clientID) ym(clientID, method, ...args);
+            if (options.enabled) ym(options.clientID, method, ...args);
         };
 
     return {
+        _options: options,
         init: call("init"),
         addFileExtension: call("addFileExtension"),
         extLink: call("extLink"),
