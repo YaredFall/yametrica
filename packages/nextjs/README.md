@@ -15,7 +15,7 @@ pnpm i @yametrica/nextjs
 ## Usage
 
 ```tsx
-import { YandexMetricaProvider, YandexMetricaScript, YandexMetricaNoscript, YandexMetricaInit, YandexMetricaRouteTracking } from '@yametrica/nextjs';
+import { YandexMetrica } from '@yametrica/nextjs';
 
 export default function RootLayout({
     children,
@@ -23,23 +23,26 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <YandexMetricaProvider clientID="XXXXX" enabled={process.env.NODE_ENV === "production"}>
-            <YandexMetricaScript />
-            <YandexMetricaNoscript />
-            <YandexMetricaInit defer clickmap ecommerce />
+        <YandexMetrica.Provider clientID="XXXXX" enabled={process.env.NODE_ENV === "production"}>
+            <YandexMetrica.Script />
+            <YandexMetrica.Noscript />
+            <YandexMetrica.Init defer clickmap ecommerce />
             {/* Built-in route tracking component for client-side navigation */}
-            <YandexMetricaRouteTracking />
+            <YandexMetrica.RouteTracking />
             {children}
-        </YandexMetricaProvider>
+        </YandexMetrica.Provider>
     );
 }
 ```
 
+> [!TIP]
+> Individual components (`YandexMetricaProvider`, `YandexMetricaScript`, `YandexMetricaNoscript`, `YandexMetricaInit`, `YandexMetricaRouteTracking`) are also available as flat named exports.
+
 > [!IMPORTANT]
-> When using `<YandexMetricaRouteTracking />`, pass `defer` to `<YandexMetricaInit defer ... />`. Otherwise, Yandex Metrica will send an automatic hit on initialization and `<YandexMetricaRouteTracking />` will send a second hit for the initial page view.
+> When using `<YandexMetrica.RouteTracking />`, pass `defer` to `<YandexMetrica.Init defer ... />`. Otherwise, Yandex Metrica will send an automatic hit on initialization and `<YandexMetrica.RouteTracking />` will send a second hit for the initial page view.
 
 > [!NOTE]
-> You might need to wrap `<YandexMetricaRouteTracking />` within a `<Suspense>` component in latest Next.js versions.
+> You might need to wrap `<YandexMetrica.RouteTracking />` within a `<Suspense>` component in latest Next.js versions.
 
 ```tsx
 import { useYandexMetrica, useYandexECommerce } from '@yametrica/nextjs';

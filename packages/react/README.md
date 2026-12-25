@@ -15,18 +15,21 @@ pnpm i @yametrica/react
 Integration of Yandex Metrica for React apps.
 
 ```tsx
-import { YandexMetricaProvider, YandexMetricaScript, YandexMetricaInit } from '@yametrica/react';
+import { YandexMetrica } from '@yametrica/react';
 
 function App() {
     return (
-        <YandexMetricaProvider clientID="XXXXX" enabled={process.env.NODE_ENV === "production"}>
-            <YandexMetricaScript />
-            <YandexMetricaInit defer clickmap ecommerce />
+        <YandexMetrica.Provider clientID="XXXXX" enabled={process.env.NODE_ENV === "production"}>
+            <YandexMetrica.Script />
+            <YandexMetrica.Init defer clickmap ecommerce />
             {/* your app */}
-        </YandexMetricaProvider>
+        </YandexMetrica.Provider>
     );
 }
 ```
+
+> [!TIP]
+> Individual components (`YandexMetricaProvider`, `YandexMetricaScript`, `YandexMetricaNoscript`, `YandexMetricaInit`) are also available as flat named exports.
 
 ```tsx
 import { useYandexMetrica, useYandexECommerce } from '@yametrica/react';
