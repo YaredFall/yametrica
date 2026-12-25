@@ -4,6 +4,7 @@ export {
     Init as YandexMetricaInit,
     type InitProps as YandexMetricaInitProps,
     Noscript as YandexMetricaNoscript,
+    type NoscriptProps as YandexMetricaNoscriptProps,
     Provider as YandexMetricaProvider,
     type ProviderProps as YandexMetricaProviderProps,
     Script as YandexMetricaScript,
