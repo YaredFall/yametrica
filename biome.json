@@ -21,7 +21,6 @@
     "linter": {
         "enabled": true,
         "domains": {
-            "next": "all",
             "react": "all",
             "types": "all"
         },
@@ -41,12 +40,22 @@
                 "useUniqueElementIds": {
                     "level": "warn",
                     "options": {
-                        "excludedComponents": ["Script"]
+                        "excludedComponents": ["Script", "NextScript", "script"]
                     }
                 }
             }
         }
     },
+    "overrides": [
+        {
+            "includes": ["packages/nextjs/**", "playgrounds/nextjs/**"],
+            "linter": {
+                "domains": {
+                    "next": "all"
+                }
+            }
+        }
+    ],
     "assist": {
         "actions": {
             "source": {
