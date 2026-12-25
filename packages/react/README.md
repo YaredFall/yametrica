@@ -19,9 +19,14 @@ import { YandexMetrica } from '@yametrica/react';
 
 function App() {
     return (
-        <YandexMetrica.Provider clientID="XXXXX" enabled={process.env.NODE_ENV === "production"}>
+        <YandexMetrica.Provider
+            clientID="XXXXX"
+            enabled={process.env.NODE_ENV === "production"}
+            defer
+            clickmap
+            ecommerce
+        >
             <YandexMetrica.Script />
-            <YandexMetrica.Init defer clickmap ecommerce />
             {/* your app */}
         </YandexMetrica.Provider>
     );
@@ -29,7 +34,7 @@ function App() {
 ```
 
 > [!TIP]
-> Individual components (`YandexMetricaProvider`, `YandexMetricaScript`, `YandexMetricaNoscript`, `YandexMetricaInit`) are also available as flat named exports.
+> Individual components (`YandexMetricaProvider`, `YandexMetricaScript`, `YandexMetricaNoscript`) are also available as flat named exports.
 
 ```tsx
 import { useYandexMetrica, useYandexECommerce } from '@yametrica/react';
@@ -56,3 +61,6 @@ function MyComponent() {
 
 > [!NOTE]
 > When `enabled` is `false` (or when `clientID` is missing), all client method calls are no-ops — `callback` options (e.g. on `hit`, `reachGoal`, `params`) and `getClientID` callbacks will not be invoked.
+
+> [!NOTE]
+> E-commerce tracking is disabled by default (all `useYandexECommerce()` calls are no-ops). Pass `ecommerce` (or `ecommerce="customDataLayer"`) and optionally `defaultCurrencyCode` on `<YandexMetrica.Provider>` to enable it.

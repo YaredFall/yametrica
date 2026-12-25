@@ -23,10 +23,15 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <YandexMetrica.Provider clientID="XXXXX" enabled={process.env.NODE_ENV === "production"}>
+        <YandexMetrica.Provider
+            clientID="XXXXX"
+            enabled={process.env.NODE_ENV === "production"}
+            defer
+            clickmap
+            ecommerce
+        >
             <YandexMetrica.Script />
             <YandexMetrica.Noscript />
-            <YandexMetrica.Init defer clickmap ecommerce />
             {/* Built-in route tracking component for client-side navigation */}
             <YandexMetrica.RouteTracking />
             {children}
@@ -36,10 +41,10 @@ export default function RootLayout({
 ```
 
 > [!TIP]
-> Individual components (`YandexMetricaProvider`, `YandexMetricaScript`, `YandexMetricaNoscript`, `YandexMetricaInit`, `YandexMetricaRouteTracking`) are also available as flat named exports.
+> Individual components (`YandexMetricaProvider`, `YandexMetricaScript`, `YandexMetricaNoscript`, `YandexMetricaRouteTracking`) are also available as flat named exports.
 
 > [!IMPORTANT]
-> When using `<YandexMetrica.RouteTracking />`, pass `defer` to `<YandexMetrica.Init defer ... />`. Otherwise, Yandex Metrica will send an automatic hit on initialization and `<YandexMetrica.RouteTracking />` will send a second hit for the initial page view.
+> When using `<YandexMetrica.RouteTracking />`, pass `defer` to `<YandexMetrica.Provider defer ... />`. Otherwise, Yandex Metrica will send an automatic hit on initialization and `<YandexMetrica.RouteTracking />` will send a second hit for the initial page view.
 
 > [!NOTE]
 > You might need to wrap `<YandexMetrica.RouteTracking />` within a `<Suspense>` component in latest Next.js versions.
@@ -66,3 +71,6 @@ function MyComponent() {
 
 > [!NOTE]
 > When `enabled` is `false` (or when `clientID` is missing), all client method calls are no-ops — `callback` options (e.g. on `hit`, `reachGoal`, `params`) and `getClientID` callbacks will not be invoked.
+
+> [!NOTE]
+> E-commerce tracking is disabled by default (all `useYandexECommerce()` calls are no-ops). Pass `ecommerce` (or `ecommerce="customDataLayer"`) and optionally `defaultCurrencyCode` on `<YandexMetrica.Provider>` to enable it.
