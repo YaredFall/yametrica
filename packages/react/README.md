@@ -52,4 +52,4 @@ function MyComponent() {
 > When using client-side navigation, make sure to call `metrica.hit` on each navigation to track page views.
 
 > [!NOTE]
-> When `enabled` is `false`, all client method calls are no-ops — `callback` options (e.g. on `hit`, `reachGoal`, `params`) and `getClientID` callbacks will not be invoked.
+> When `enabled` is `false` (or when `clientID` is missing), all client method calls are no-ops — `callback` options (e.g. on `hit`, `reachGoal`, `params`) and `getClientID` callbacks will not be invoked.

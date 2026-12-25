@@ -38,7 +38,7 @@ metrica.hit('https://example.com');
 ```
 
 > [!NOTE]
-> When `enabled` is `false`, all client method calls are no-ops — `callback` options (e.g. on `hit`, `reachGoal`, `params`) and `getClientID` callbacks will not be invoked.
+> When `enabled` is `false` (or when `clientID` is missing), all client method calls are no-ops — `callback` options (e.g. on `hit`, `reachGoal`, `params`) and `getClientID` callbacks will not be invoked.
 
 There is also a separate client for e-Commerce
 ```typescript
