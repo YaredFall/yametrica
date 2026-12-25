@@ -20,7 +20,7 @@ export function Script({ tagSrc, ...props }: ScriptProps) {
 
     return (
         <script
-            id={"yandex-metrica"}
+            id="yandex-metrica"
             {...props}
             // biome-ignore lint/security/noDangerouslySetInnerHtml: safe
             dangerouslySetInnerHTML={{

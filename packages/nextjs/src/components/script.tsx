@@ -21,7 +21,7 @@ export function Script({ tagSrc, ...props }: ScriptProps) {
     if (!metrica._options.enabled) return null;
 
     return (
-        <NextScript id={"yandex-metrica"} strategy={"afterInteractive"} {...props}>
+        <NextScript id="yandex-metrica" strategy="afterInteractive" {...props}>
             {createYandexMetricaScript(tagSrc)}
         </NextScript>
     );
