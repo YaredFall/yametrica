@@ -1,8 +1,8 @@
 "use client";
 
+import { createYandexMetricaNoscript } from "@yametrica/core";
 import type { ComponentProps } from "react";
 import { useYandexMetrica } from "../use-yandex-metrica";
-import { createYandexMetricaNoscript } from "@yametrica/core";
 
 export type NoscriptProps = Omit<ComponentProps<"noscript">, "children" | "dangerouslySetInnerHTML">;
 
