@@ -7,4 +7,7 @@ export default defineConfig({
     deps: {
         neverBundle: ["react", "react/jsx-runtime"],
     },
+    checks: {
+        moduleLevelDirective: false,
+    },
 });
