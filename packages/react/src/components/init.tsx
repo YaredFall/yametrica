@@ -2,12 +2,12 @@
 
 import type { InitParameters } from "@yametrica/core";
 import { useEffect, useRef } from "react";
-import { useYandexECommerce } from "./use-yandex-e-commerce";
-import { useYandexMetrica } from "./use-yandex-metrica";
+import { useYandexECommerce } from "../use-yandex-e-commerce";
+import { useYandexMetrica } from "../use-yandex-metrica";
 
-export type YandexMetricaInitProps = InitParameters;
+export type InitProps = InitParameters;
 
-export function YandexMetricaInit(props: YandexMetricaInitProps) {
+export function Init(props: InitProps) {
     const metrica = useYandexMetrica();
     const eCommerce = useYandexECommerce();
     const options: InitParameters =
@@ -24,3 +24,4 @@ export function YandexMetricaInit(props: YandexMetricaInitProps) {
 
     return null;
 }
+Init.displayName = "YandexMetrica.Init";

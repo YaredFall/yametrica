@@ -2,11 +2,11 @@
 
 import { createYandexMetricaScript } from "@yametrica/core";
 import { useYandexMetrica } from "@yametrica/react";
-import Script from "next/script";
+import NextScript from "next/script";
 import type { ComponentProps } from "react";
 
-export interface YandexMetricaScriptProps
-    extends Omit<ComponentProps<typeof Script>, "children" | "src" | "dangerouslySetInnerHTML"> {
+export interface ScriptProps
+    extends Omit<ComponentProps<typeof NextScript>, "children" | "src" | "dangerouslySetInnerHTML"> {
     tagSrc?: string;
 }
 
@@ -15,14 +15,15 @@ export interface YandexMetricaScriptProps
  *
  * _Will not be rendered when metrica is disabled_
  */
-export function YandexMetricaScript({ tagSrc, ...props }: YandexMetricaScriptProps) {
+export function Script({ tagSrc, ...props }: ScriptProps) {
     const metrica = useYandexMetrica();
 
     if (!metrica._options.enabled) return null;
 
     return (
-        <Script id={"yandex-metrica"} strategy={"afterInteractive"} {...props}>
+        <NextScript id={"yandex-metrica"} strategy={"afterInteractive"} {...props}>
             {createYandexMetricaScript(tagSrc)}
-        </Script>
+        </NextScript>
     );
 }
+Script.displayName = "YandexMetrica.Script";

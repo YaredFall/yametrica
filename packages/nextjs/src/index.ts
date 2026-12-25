@@ -1,12 +1,13 @@
 export * from "@yametrica/core";
+export { useYandexECommerce, useYandexMetrica } from "@yametrica/react";
+export * as YandexMetrica from "./components";
 export {
-    useYandexECommerce,
-    useYandexMetrica,
-    YandexMetricaInit,
-    type YandexMetricaInitProps,
-    YandexMetricaNoscript,
-    YandexMetricaProvider,
-    type YandexMetricaProviderProps,
-} from "@yametrica/react";
-export { YandexMetricaRouteTracking } from "./yandex-metrica-route-tracking";
-export { YandexMetricaScript, type YandexMetricaScriptProps } from "./yandex-metrica-script";
+    Init as YandexMetricaInit,
+    type InitProps as YandexMetricaInitProps,
+    Noscript as YandexMetricaNoscript,
+    Provider as YandexMetricaProvider,
+    type ProviderProps as YandexMetricaProviderProps,
+    RouteTracking as YandexMetricaRouteTracking,
+    Script as YandexMetricaScript,
+    type ScriptProps as YandexMetricaScriptProps,
+} from "./components";

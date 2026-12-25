@@ -1,14 +1,14 @@
 "use client";
 
 import { createYandexMetricaNoscript } from "@yametrica/core";
-import { useYandexMetrica } from "./use-yandex-metrica";
+import { useYandexMetrica } from "../use-yandex-metrica";
 
 /**
  * Creates Yandex Metrica `noscript` tag
  *
  * _Will not be rendered when metrica is disabled_
  */
-export function YandexMetricaNoscript() {
+export function Noscript() {
     const metrica = useYandexMetrica();
 
     if (!metrica._options.enabled) return null;
@@ -22,3 +22,4 @@ export function YandexMetricaNoscript() {
         />
     );
 }
+Noscript.displayName = "YandexMetrica.Noscript";

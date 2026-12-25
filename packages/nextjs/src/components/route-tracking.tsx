@@ -4,7 +4,7 @@ import { useYandexMetrica } from "@yametrica/react";
 import { type ReadonlyURLSearchParams, usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-export function YandexMetricaRouteTracking() {
+export function RouteTracking() {
     const metrica = useYandexMetrica();
     const pathname: string | null = usePathname();
     const searchParams: ReadonlyURLSearchParams | null = useSearchParams();
@@ -30,3 +30,4 @@ export function YandexMetricaRouteTracking() {
 
     return null;
 }
+RouteTracking.displayName = "YandexMetrica.RouteTracking";
