@@ -1,8 +1,6 @@
 export * from "@yametrica/core";
 export * as YandexMetrica from "./components";
 export {
-    Init as YandexMetricaInit,
-    type InitProps as YandexMetricaInitProps,
     Noscript as YandexMetricaNoscript,
     type NoscriptProps as YandexMetricaNoscriptProps,
     Provider as YandexMetricaProvider,
