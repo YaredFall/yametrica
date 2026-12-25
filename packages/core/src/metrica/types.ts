@@ -30,8 +30,8 @@ export interface InitParameters {
     clickmap?: boolean;
     /** Disable automatic hit sending when initializing the counter. */
     defer?: boolean;
-    /** Collect e-commerce data. Pass `true`, a custom dataLayer name, or an array container. */
-    ecommerce?: boolean | string | unknown[];
+    /** Collect e-commerce data. Pass `true` or a custom dataLayer name. */
+    ecommerce?: boolean | string;
     /** Experiment parameters string. */
     experiments?: string;
     /**
