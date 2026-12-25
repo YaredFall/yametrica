@@ -1,7 +1,7 @@
 "use client";
 
 import { createYandexMetricaScript } from "@yametrica/core";
-import { useYandexMetricaContext } from "@yametrica/react";
+import { useYandexMetrica } from "@yametrica/react";
 import Script from "next/script";
 import type { ComponentProps } from "react";
 
@@ -16,9 +16,9 @@ export interface YandexMetricaScriptProps
  * _Will not be rendered when metrica is disabled_
  */
 export function YandexMetricaScript({ tagSrc, ...props }: YandexMetricaScriptProps) {
-    const context = useYandexMetricaContext("YandexMetricaScript");
+    const metrica = useYandexMetrica();
 
-    if (!context.enabled) return null;
+    if (!metrica._options.enabled) return null;
 
     return (
         <Script id={"yandex-metrica"} strategy={"afterInteractive"} {...props}>

@@ -1,5 +1,4 @@
 export * from "@yametrica/core";
-export { useYandexMetricaContext, type YandexMetricaContextValue } from "./context";
 export { YandexMetricaProvider, type YandexMetricaProviderProps } from "./provider";
 export { useYandexECommerce } from "./use-yandex-e-commerce";
 export { useYandexMetrica } from "./use-yandex-metrica";

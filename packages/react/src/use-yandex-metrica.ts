@@ -1,9 +1,11 @@
 "use client";
 
-import { useYandexMetricaContext } from "./context";
+import { useContext } from "react";
+import { YandexMetricaContext } from "./context";
 
 export function useYandexMetrica() {
-    const context = useYandexMetricaContext("useYandexMetrica");
+    const metrica = useContext(YandexMetricaContext);
+    if (!metrica) throw new Error("useYandexMetrica must be used within a YandexMetricaProvider");
 
-    return context.metrica;
+    return metrica;
 }

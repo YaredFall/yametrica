@@ -1,9 +1,11 @@
 "use client";
 
-import { useYandexMetricaContext } from "./context";
+import { useContext } from "react";
+import { YandexECommerceContext } from "./context";
 
 export function useYandexECommerce() {
-    const context = useYandexMetricaContext("useYandexECommerce");
+    const eCommerce = useContext(YandexECommerceContext);
+    if (!eCommerce) throw new Error("useYandexECommerce must be used within a YandexMetricaProvider");
 
-    return context.eCommerce;
+    return eCommerce;
 }

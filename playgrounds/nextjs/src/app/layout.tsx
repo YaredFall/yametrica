@@ -34,7 +34,7 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans bg-zinc-50`}>
-                <YandexMetricaProvider enabled debug clientID={process.env.NEXT_PUBLIC_YANDEX_METRICA_ID!}>
+                <YandexMetricaProvider debug clientID={process.env.NEXT_PUBLIC_YANDEX_METRICA_ID}>
                     <YandexMetricaScript />
                     <YandexMetricaNoscript />
 

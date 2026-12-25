@@ -2,8 +2,6 @@ export * from "@yametrica/core";
 export {
     useYandexECommerce,
     useYandexMetrica,
-    useYandexMetricaContext,
-    type YandexMetricaContextValue,
     YandexMetricaInit,
     type YandexMetricaInitProps,
     YandexMetricaNoscript,

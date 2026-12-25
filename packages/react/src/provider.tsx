@@ -7,44 +7,27 @@ import {
     type YandexMetricaParams,
 } from "@yametrica/core";
 import { type PropsWithChildren, useMemo } from "react";
-import { YandexMetricaContextProvider } from "./context";
+import { YandexECommerceContextProvider, YandexMetricaContextProvider } from "./context";
 
-export interface YandexMetricaProviderProps extends PropsWithChildren, YandexMetricaParams, YandexECommerceParams {
-    /**
-     * Enable sending data to Yandex Metrica.
-     *
-     * When `false`, method calls are no-ops and callbacks (`callback` options and `getClientID`) are not invoked.
-     *
-     * @default false
-     */
-    enabled: boolean;
-}
+export type YandexMetricaProviderProps = PropsWithChildren<YandexMetricaParams & YandexECommerceParams>;
 
 export function YandexMetricaProvider({
     children,
     clientID,
-    debug = false,
-    enabled = false,
-    defaultCurrencyCode = "RUB",
-    dataLayerName = "dataLayer",
+    debug,
+    enabled,
+    defaultCurrencyCode,
+    dataLayerName,
 }: YandexMetricaProviderProps) {
     const metrica = useMemo(() => createYandexMetrica({ clientID, debug, enabled }), [clientID, debug, enabled]);
     const eCommerce = useMemo(
-        () => createYandexECommerce({ debug, enabled, defaultCurrencyCode, dataLayerName }),
-        [debug, enabled, defaultCurrencyCode, dataLayerName],
-    );
-    const context = useMemo(
-        () => ({
-            clientID,
-            enabled,
-            debug,
-            defaultCurrencyCode,
-            dataLayerName,
-            metrica,
-            eCommerce,
-        }),
-        [clientID, enabled, debug, defaultCurrencyCode, dataLayerName, metrica, eCommerce],
+        () => createYandexECommerce({ debug, enabled: metrica._options.enabled, defaultCurrencyCode, dataLayerName }),
+        [debug, metrica._options.enabled, defaultCurrencyCode, dataLayerName],
     );
 
-    return <YandexMetricaContextProvider value={context}>{children}</YandexMetricaContextProvider>;
+    return (
+        <YandexMetricaContextProvider value={metrica}>
+            <YandexECommerceContextProvider value={eCommerce}>{children}</YandexECommerceContextProvider>
+        </YandexMetricaContextProvider>
+    );
 }
