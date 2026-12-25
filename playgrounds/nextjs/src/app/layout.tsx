@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import {
-    YandexMetricaInit,
-    YandexMetricaNoscript,
-    YandexMetricaProvider,
-    YandexMetricaRouteTracking,
-    YandexMetricaScript,
-} from "@yametrica/nextjs";
+import { YandexMetrica } from "@yametrica/nextjs";
 import { Suspense } from "react";
 import { Header } from "./header";
 
@@ -34,19 +28,19 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans bg-zinc-50`}>
-                <YandexMetricaProvider debug clientID={process.env.NEXT_PUBLIC_YANDEX_METRICA_ID}>
-                    <YandexMetricaScript />
-                    <YandexMetricaNoscript />
+                <YandexMetrica.Provider debug clientID={process.env.NEXT_PUBLIC_YANDEX_METRICA_ID}>
+                    <YandexMetrica.Script />
+                    <YandexMetrica.Noscript />
 
-                    <YandexMetricaInit defer clickmap ecommerce />
+                    <YandexMetrica.Init defer clickmap ecommerce />
 
                     <Suspense>
-                        <YandexMetricaRouteTracking />
+                        <YandexMetrica.RouteTracking />
                     </Suspense>
 
                     <Header />
                     {children}
-                </YandexMetricaProvider>
+                </YandexMetrica.Provider>
             </body>
         </html>
     );
