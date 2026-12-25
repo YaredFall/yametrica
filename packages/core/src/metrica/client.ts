@@ -3,13 +3,14 @@ import type { ClientID, HitOptions, InitParameters, People, UserParameters, Visi
 import { ym } from "./ym";
 
 export type YandexMetricaParams = {
-    clientID: ClientID;
+    /** Yandex Metrica counter ID. If `undefined` or empty, tracking is disabled. */
+    clientID: ClientID | undefined;
     /** Enable console log on method calls @default false */
     debug?: boolean;
     /**
      * Enable sending data to Yandex Metrica.
      *
-     * When `false`, method calls are no-ops and callbacks (`callback` options and `getClientID`) are not invoked.
+     * When `false` (or when `clientID` is missing), method calls are no-ops and callbacks (`callback` options and `getClientID`) are not invoked.
      *
      * @default true
      */
@@ -48,9 +49,9 @@ export function createYandexMetrica({ clientID, debug = false, enabled = true }:
     const call =
         (method: MetricaMethods) =>
         (...args: unknown[]) => {
-            if (debug) console.log(`[yandex-metrica] (${clientID}) ${method}:`, ...args);
+            if (debug) console.log(`[yandex-metrica] (${clientID || "no-id"}) ${method}:`, ...args);
 
-            if (enabled) ym(clientID, method, ...args);
+            if (enabled && clientID) ym(clientID, method, ...args);
         };
 
     return {
